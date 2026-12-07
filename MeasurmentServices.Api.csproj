@@ -7,7 +7,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Modules\OutsideTemperature\Models\**" />
+    <Content Remove="Modules\OutsideTemperature\Models\**" />
+    <EmbeddedResource Remove="Modules\OutsideTemperature\Models\**" />
+    <None Remove="Modules\OutsideTemperature\Models\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Modules\OutsideTemperature\Models\OutsideTemperatureMeasurement.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Modules\OutsideTemperature\Endpoints\" />
   </ItemGroup>
 
 </Project>
