@@ -21,8 +21,4 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Modules\OutsideTemperature\Endpoints\" />
-  </ItemGroup>
-
 </Project>

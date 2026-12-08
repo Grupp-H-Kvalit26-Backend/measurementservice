@@ -1,3 +1,4 @@
+using MeasurementServices.Api.Modules.OutsideTemperature.Endpoints;
 using MeasurementServices.Api.Modules.OutsideTemperature.Repositories;
 using MeasurementServices.Api.Modules.OutsideTemperature.Services;
 
@@ -7,6 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddValidation();
 builder.Services.AddOpenApi();
+builder.Services.AddAuthorization();
 
 
 builder.Services.AddSingleton<OutsideTemperatureRepository>();
@@ -34,6 +36,7 @@ app.UseCors();
 app.UseAuthorization();
 
 app.MapOpenApi();
+app.MapOutsideTemperatureEndpoints();
 
 
 app.Run();
