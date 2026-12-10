@@ -39,8 +39,6 @@ app.UseAuthorization();
 
 app.MapOpenApi();
 app.MapInsTemperatureEndpoints();
-
-
+app.MapDashboardEndpoints();
 
 app.Run();
-

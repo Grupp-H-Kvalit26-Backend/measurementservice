@@ -1,4 +1,4 @@
 <Solution>
   <Folder Name="/Modules/" />
-  <Project Path="MeasurmentServices.Api.csproj" />
+  <Project Path="MeasurementServices.Api.csproj" />
 </Solution>
