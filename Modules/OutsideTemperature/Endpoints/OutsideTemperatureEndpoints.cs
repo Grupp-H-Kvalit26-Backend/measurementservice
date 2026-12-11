@@ -14,7 +14,15 @@ namespace MeasurementServices.Api.Modules.OutsideTemperature.Endpoints
             group.MapPost("/", (OutsideTemperatureMeasurement measurement,
                 OutsideTemperatureService service) =>
             {
+                var error = service.ValidateMeasurement(measurement);
+
+                if (error != null)
+                {
+                    return Results.BadRequest(error);
+                }
+
                 service.AddMeasurement(measurement);
+
                 return Results.Ok(measurement);
             });
 

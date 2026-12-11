@@ -1,6 +1,9 @@
 ﻿
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using MeasurementServices.Api.Modules.OutsideTemperature.Models;
-
 
 namespace MeasurementServices.Api.Modules.OutsideTemperature.Repositories
 {
@@ -21,7 +24,10 @@ namespace MeasurementServices.Api.Modules.OutsideTemperature.Repositories
         public OutsideTemperatureMeasurement? GetLatest()
         {
             return _measurements
-                .OrderByDescending(m => m.Timestamp)
+                .OrderByDescending(m =>
+                    DateTimeOffset.Parse(
+                        m.Timestamp,
+                        CultureInfo.InvariantCulture))
                 .FirstOrDefault();
         }
     }

@@ -15,7 +15,7 @@ namespace MeasurementServices.Api.Modules.OutsideTemperature.Models
 
         public string Unit { get; set; } = string.Empty;
 
-        public DateTimeOffset Timestamp { get; set; }
+        public string Timestamp { get; set; } = string.Empty;
 
 
 
