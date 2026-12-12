@@ -1,3 +1,9 @@
+using MeasurmentServices.Api.Modules.Endpoints;
+using MeasurmentServices.Api.Modules.Repository;
+using static MeasurmentServices.Api.Modules.Services.InsideTemperatureServices;
+
+
+
 using MeasurementServices.Api.Modules.OutsideTemperature.Endpoints;
 using MeasurementServices.Api.Modules.OutsideTemperature.Repositories;
 using MeasurementServices.Api.Modules.OutsideTemperature.Services;
@@ -11,12 +17,21 @@ builder.Services.AddValidation();
 builder.Services.AddOpenApi();
 builder.Services.AddAuthorization();
 
+builder.Services.AddSingleton<InsideTemperatureRepository>();
+builder.Services.AddScoped<InsideTemperatureService>();
+
+
+builder.Services.AddAuthorization();
+
 
 builder.Services.AddSingleton<OutsideTemperatureRepository>();
 builder.Services.AddScoped<OutsideTemperatureService>();
 
 
 builder.Services.AddCors(x =>
+
+
+
 {
     x.AddDefaultPolicy(policy =>
     {
@@ -37,8 +52,9 @@ app.UseCors();
 app.UseAuthorization();
 
 app.MapOpenApi();
+app.MapInsTemperatureEndpoints();
+app.MapDashboardEndpoints();
 app.MapOutsideTemperatureEndpoints();
 app.MapOutsideTemperatureDashboardEndpoints();
 
 app.Run();
-
