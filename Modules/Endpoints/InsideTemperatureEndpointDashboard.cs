@@ -1,4 +1,5 @@
-﻿namespace MeasurmentServices.Api.Modules.Endpoints;
+﻿
+namespace MeasurmentServices.Api.Modules.Endpoints;
 
 public static class DashboardEndpoints
 {
@@ -15,7 +16,9 @@ public static class DashboardEndpoints
         <html lang="sv">
         <head>
             <meta charset="UTF-8">
-            <title>Temperatur Dashboard</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Inomhus Dashboard</title>
+
             <style>
                 body {
                     font-family: 'Segoe UI', sans-serif;
@@ -23,18 +26,28 @@ public static class DashboardEndpoints
                     flex-direction: column;
                     align-items: center;
                     justify-content: center;
-                    height: 100vh;
+                    min-height: 100vh;
                     margin: 0;
                     background-color: #f4f6f9;
                 }
+
+                .cards {
+                    display: flex;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 25px;
+                    padding: 20px;
+                }
+
                 .card {
                     background: white;
-                    padding: 40px;
+                    padding: 30px;
                     border-radius: 16px;
                     box-shadow: 0 4px 20px rgba(0,0,0,0.08);
                     text-align: center;
                     width: 320px;
                 }
+
                 .circle {
                     width: 180px;
                     height: 180px;
@@ -43,29 +56,51 @@ public static class DashboardEndpoints
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    font-size: 38px;
+                    font-size: 32px;
                     font-weight: bold;
                     margin: 25px auto;
                     transition: all 0.3s ease;
                 }
-                /* Cirkelfärger: Blå (<20), Grön (20-23), Röd (>23) */
-                .blue  { border-color: #007bff; color: #007bff; background: rgba(0,123,255,0.08); }
-                .green { border-color: #28a745; color: #28a745; background: rgba(40,167,69,0.08); }
-                .red   { border-color: #dc3545; color: #dc3545; background: rgba(220,53,69,0.08); }
-                .meta  { color: #666; font-size: 14px; margin-top: 10px; }
+
+                .blue  { border-color: #007bff; color: #007bff; }
+                .green { border-color: #28a745; color: #28a745; }
+                .red   { border-color: #dc3545; color: #dc3545; }
+
+                .meta {
+                    color: #666;
+                    font-size: 14px;
+                    margin-top: 10px;
+                }
             </style>
         </head>
+
         <body>
-            <div class="card">
-                <h2>Inomhustemperatur</h2>
-                <div id="location" class="meta">Väntar på sensordata...</div>
-                
-                <div id="tempCircle" class="circle">
-                    <span id="tempValue">--.-°</span>
+            <div class="cards">
+
+                <div class="card">
+                    <h2>Inomhustemperatur</h2>
+                    <div id="tempLocation" class="meta">Väntar på sensordata...</div>
+
+                    <div id="tempCircle" class="circle">
+                        <span id="tempValue">--.-°</span>
+                    </div>
+
+                    <div id="tempStatus">Ingen mätning ännu</div>
+                    <div id="tempTimestamp" class="meta"></div>
                 </div>
-                
-                <div id="statusText">Ingen mätning ännu</div>
-                <div id="timestamp" class="meta"></div>
+
+                <div class="card">
+                    <h2>Inomhusluftfuktighet</h2>
+                    <div id="humidityLocation" class="meta">Väntar på sensordata...</div>
+
+                    <div id="humidityCircle" class="circle">
+                        <span id="humidityValue">--.-%</span>
+                    </div>
+
+                    <div id="humidityStatus">Ingen mätning ännu</div>
+                    <div id="humidityTimestamp" class="meta"></div>
+                </div>
+
             </div>
 
             <script>
@@ -77,12 +112,19 @@ public static class DashboardEndpoints
                         const data = await response.json();
                         const temp = data.value;
 
-                        document.getElementById('tempValue').innerText = temp.toFixed(1) + '°';
-                        document.getElementById('location').innerText = `${data.location} (${data.deviceId})`;
-                        document.getElementById('timestamp').innerText = 'Uppdaterad: ' + new Date(data.timestamp).toLocaleTimeString('sv-SE');
+                        document.getElementById('tempValue').innerText =
+                            temp.toFixed(1) + '°';
+
+                        document.getElementById('tempLocation').innerText =
+                            `${data.location} (${data.deviceId})`;
+
+                        document.getElementById('tempTimestamp').innerText =
+                            'Uppdaterad: ' +
+                            new Date(data.timestamp).toLocaleTimeString('sv-SE');
 
                         const circle = document.getElementById('tempCircle');
-                        const status = document.getElementById('statusText');
+                        const status = document.getElementById('tempStatus');
+
                         circle.className = 'circle';
 
                         if (temp < 20.0) {
@@ -96,12 +138,61 @@ public static class DashboardEndpoints
                             status.innerText = 'Varmt (över 23°C)';
                         }
                     } catch (err) {
-                        console.error('Fel vid hämtning:', err);
+                        console.error('Fel vid hämtning av temperatur:', err);
+                    }
+                }
+
+                async function fetchHumidity() {
+                    try {
+                        const response = await fetch('/api/measurements/inside/humidity/');
+
+                        if (!response.ok) {
+                            document.getElementById('humidityStatus').innerText =
+                                'Kunde inte hämta luftfuktighet';
+                            return;
+                        }
+
+                        const data = await response.json();
+                        const humidity = data.value;
+
+                        document.getElementById('humidityValue').innerText =
+                            humidity.toFixed(1) + '%';
+
+                        document.getElementById('humidityLocation').innerText =
+                            `${data.location} (${data.deviceId})`;
+
+                        document.getElementById('humidityTimestamp').innerText =
+                            'Uppdaterad: ' +
+                            new Date(data.timestamp).toLocaleTimeString('sv-SE');
+
+                        const circle = document.getElementById('humidityCircle');
+                        const status = document.getElementById('humidityStatus');
+
+                        circle.className = 'circle';
+
+                        if (humidity < 30) {
+                            circle.classList.add('red');
+                            status.innerText = 'Låg luftfuktighet';
+                        } else if (humidity <= 60) {
+                            circle.classList.add('green');
+                            status.innerText = 'Normal luftfuktighet';
+                        } else {
+                            circle.classList.add('blue');
+                            status.innerText = 'Hög luftfuktighet';
+                        }
+
+                    } catch (err) {
+                        console.error('Fel vid hämtning av luftfuktighet:', err);
+                        document.getElementById('humidityStatus').innerText =
+                            'Fel vid hämtning av data';
                     }
                 }
 
                 fetchTemperature();
+                fetchHumidity();
+
                 setInterval(fetchTemperature, 3000);
+                setInterval(fetchHumidity, 3000);
             </script>
         </body>
         </html>

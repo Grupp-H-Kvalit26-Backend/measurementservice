@@ -1,7 +1,7 @@
 using MeasurmentServices.Api.Modules.Endpoints;
 using MeasurmentServices.Api.Modules.Repository;
 using static MeasurmentServices.Api.Modules.Services.InsideTemperatureServices;
-
+using static MeasurmentServices.Api.Modules.Services.InsideHumidityServices;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +12,8 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddSingleton<InsideTemperatureRepository>();
 builder.Services.AddScoped<InsideTemperatureService>();
-
+builder.Services.AddSingleton<InsideHumidityRepository>();
+builder.Services.AddScoped<InsideHumidityService>();
 
 builder.Services.AddCors(x =>
 
@@ -39,6 +40,7 @@ app.UseAuthorization();
 
 app.MapOpenApi();
 app.MapInsTemperatureEndpoints();
+app.MapInsideHumidityEndpoints();
 app.MapDashboardEndpoints();
 
 app.Run();
