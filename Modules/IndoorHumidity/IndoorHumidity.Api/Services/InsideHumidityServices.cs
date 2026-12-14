@@ -2,13 +2,16 @@
 
 namespace IndoorHumidity.Api.Services
 {
-    public class HumidityService
+    public class InsideHumidityServices
     {
-        private readonly List<HumidityMeasurement> _measurements = new();
+        private readonly List<InsideHumidityMeasurement> _measurements = new();
 
-        public bool IsValid(HumidityMeasurement measurement)
+        public bool IsValid(InsideHumidityMeasurement measurement)
         {
             if (measurement == null)
+                return false;
+
+            if (!double.IsFinite(measurement.Value))
                 return false;
 
             if (measurement.Value < 0 || measurement.Value > 100)
@@ -23,7 +26,7 @@ namespace IndoorHumidity.Api.Services
             return true;
         }
 
-        public bool AddMeasurement(HumidityMeasurement measurement)
+        public bool AddMeasurement(InsideHumidityMeasurement measurement)
         {
             if (!IsValid(measurement))
                 return false;
@@ -32,10 +35,10 @@ namespace IndoorHumidity.Api.Services
             return true;
         }
 
-        public HumidityMeasurement? GetLatestMeasurement()
+        public InsideHumidityMeasurement? GetLatestMeasurement()
         {
             return _measurements
-                .OrderByDescending(m => m.Timestamp)
+                .OrderByDescending(m => DateTimeOffset.Parse(m.Timestamp))
                 .FirstOrDefault();
         }
     }

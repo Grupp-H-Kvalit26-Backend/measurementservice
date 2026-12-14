@@ -1,4 +1,5 @@
 <Solution>
   <Folder Name="/Modules/" />
   <Project Path="MeasurmentServices.Api.csproj" />
+  <Project Path="Modules/IndoorHumidity/IndoorHumidity.Api/IndoorHumidity.Api.csproj" />
 </Solution>

@@ -2,21 +2,21 @@
 using IndoorHumidity.Api.Models;
 using IndoorHumidity.Api.Services;
 
-namespace IndoorHumidity.Api.Controllers
+namespace IndoorHumidity.Api.Endpoints
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class HumidityController : ControllerBase
+    public class InsideHumidityEndpoints : ControllerBase
     {
-        private readonly HumidityService _humidityService;
+        private readonly InsideHumidityServices _humidityService;
 
-        public HumidityController(HumidityService humidityService)
+        public InsideHumidityEndpoints(InsideHumidityServices humidityService)
         {
             _humidityService = humidityService;
         }
 
         [HttpPost]
-        public IActionResult AddMeasurement(HumidityMeasurement measurement)
+        public IActionResult AddMeasurement(InsideHumidityMeasurement measurement)
         {
             if (!_humidityService.AddMeasurement(measurement))
             {

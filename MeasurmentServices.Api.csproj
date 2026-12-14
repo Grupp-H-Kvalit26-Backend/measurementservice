@@ -9,5 +9,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
   </ItemGroup>
-
+<ItemGroup>
+  <Compile Remove="Modules\IndoorHumidity\IndoorHumidity.Api\**\*.cs" />
+</ItemGroup>
 </Project>
