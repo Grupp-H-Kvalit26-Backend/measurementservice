@@ -14,6 +14,9 @@ namespace MeasurmentServices.Api.Modules.Services
                 if (measurement == null)
                     return false;
 
+                if (!double.IsFinite(measurement.Value))
+                    return false;
+
                 if (measurement.Value < 0 || measurement.Value > 100)
                     return false;
 
