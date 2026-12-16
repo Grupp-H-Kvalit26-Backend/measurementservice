@@ -1,12 +1,12 @@
-using MeasurmentServices.Api.Modules.Endpoints;
-using MeasurmentServices.Api.Modules.Repository;
-using static MeasurmentServices.Api.Modules.Services.InsideTemperatureServices;
+using MeasurementServices.Api.Modules.InsideTemperatureModule.Endpoints;
+using static MeasurementServices.Api.Modules.InsideTemperatureModule.Services.InsideTemperatureServices;
 
 
 
-using MeasurementServices.Api.Modules.OutsideTemperature.Endpoints;
-using MeasurementServices.Api.Modules.OutsideTemperature.Repositories;
-using MeasurementServices.Api.Modules.OutsideTemperature.Services;
+using MeasurementServices.Api.Modules.OutsideTemperatureModule.Endpoints;
+using MeasurementServices.Api.Modules.OutsideTemperatureModule.Repositories;
+using MeasurementServices.Api.Modules.OutsideTemperatureModule.Services;
+using MeasurementServices.Api.Modules.InsideTemperatureModule.Repository;
 
 
 

@@ -2,10 +2,10 @@
 using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
-using MeasurementServices.Api.Modules.OutsideTemperature.Models;
-using MeasurementServices.Api.Modules.OutsideTemperature.Repositories;
+using MeasurementServices.Api.Modules.OutsideTemperatureModule.Models;
+using MeasurementServices.Api.Modules.OutsideTemperatureModule.Repositories;
 
-namespace MeasurementServices.Api.Modules.OutsideTemperature.Services
+namespace MeasurementServices.Api.Modules.OutsideTemperatureModule.Services
 {
     public class OutsideTemperatureService
     {

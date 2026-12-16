@@ -1,7 +1,7 @@
 ﻿
 using System; 
 
-namespace MeasurementServices.Api.Modules.OutsideTemperature.Models
+namespace MeasurementServices.Api.Modules.OutsideTemperatureModule.Models
 
 {
     public class OutsideTemperatureMeasurement

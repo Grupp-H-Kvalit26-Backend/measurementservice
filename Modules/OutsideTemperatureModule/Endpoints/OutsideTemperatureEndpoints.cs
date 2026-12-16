@@ -1,8 +1,8 @@
 ﻿
-using MeasurementServices.Api.Modules.OutsideTemperature.Models;
-using MeasurementServices.Api.Modules.OutsideTemperature.Services;
+using MeasurementServices.Api.Modules.OutsideTemperatureModule.Models;
+using MeasurementServices.Api.Modules.OutsideTemperatureModule.Services;
 
-namespace MeasurementServices.Api.Modules.OutsideTemperature.Endpoints
+namespace MeasurementServices.Api.Modules.OutsideTemperatureModule.Endpoints
 {
     public static class OutsideTemperatureEndpoints
     {

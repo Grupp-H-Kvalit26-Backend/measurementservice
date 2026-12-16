@@ -7,14 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Modules\OutsideTemperature\Models\**" />
-    <Content Remove="Modules\OutsideTemperature\Models\**" />
-    <EmbeddedResource Remove="Modules\OutsideTemperature\Models\**" />
-    <None Remove="Modules\OutsideTemperature\Models\**" />
+    <Compile Remove="Modules\OutsideTemperatureModule\Models\**" />
+    <Content Remove="Modules\OutsideTemperatureModule\Models\**" />
+    <EmbeddedResource Remove="Modules\OutsideTemperatureModule\Models\**" />
+    <None Remove="Modules\OutsideTemperatureModule\Models\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Include="Modules\OutsideTemperature\Models\OutsideTemperatureMeasurement.cs" />
+    <Compile Include="Modules\OutsideTemperatureModule\Models\OutsideTemperatureMeasurement.cs" />
   </ItemGroup>
 
   <ItemGroup>

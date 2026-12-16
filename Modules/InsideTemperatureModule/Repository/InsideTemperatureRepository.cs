@@ -1,7 +1,6 @@
-﻿using MeasurmentServices.Api.Modules.Models;
+﻿using MeasurementServices.Api.Modules.InsideTemperatureModule.Models;
 
-
-namespace MeasurmentServices.Api.Modules.Repository
+namespace MeasurementServices.Api.Modules.InsideTemperatureModule.Repository
 {
         public class InsideTemperatureRepository
         {

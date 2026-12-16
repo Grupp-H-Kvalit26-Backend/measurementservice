@@ -1,11 +1,10 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using MeasurementServices.Api.Modules.OutsideTemperature.Models;
+using MeasurementServices.Api.Modules.OutsideTemperatureModule.Models;
 
-namespace MeasurementServices.Api.Modules.OutsideTemperature.Repositories
+namespace MeasurementServices.Api.Modules.OutsideTemperatureModule.Repositories
 {
     public class OutsideTemperatureRepository
     {

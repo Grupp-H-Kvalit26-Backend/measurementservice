@@ -1,6 +1,6 @@
 ﻿
 
-namespace MeasurementServices.Api.Modules.OutsideTemperature.Endpoints
+namespace MeasurementServices.Api.Modules.OutsideTemperatureModule.Endpoints
 {
     public static class OutsideTemperatureDashboardEndpoints
     {

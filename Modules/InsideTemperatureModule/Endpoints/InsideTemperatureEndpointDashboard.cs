@@ -1,4 +1,4 @@
-﻿namespace MeasurmentServices.Api.Modules.Endpoints;
+﻿namespace MeasurementServices.Api.Modules.InsideTemperatureModule.Endpoints;
 
 public static class DashboardEndpoints
 {

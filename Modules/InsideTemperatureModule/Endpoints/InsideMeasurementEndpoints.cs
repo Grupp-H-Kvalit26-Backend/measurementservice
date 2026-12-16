@@ -1,9 +1,9 @@
 ﻿
-using MeasurmentServices.Api.Modules.Models;
-using static MeasurmentServices.Api.Modules.Services.InsideTemperatureServices;
+using MeasurementServices.Api.Modules.InsideTemperatureModule.Models;
+using static MeasurementServices.Api.Modules.InsideTemperatureModule.Services.InsideTemperatureServices;
 
 
-namespace MeasurmentServices.Api.Modules.Endpoints
+namespace MeasurementServices.Api.Modules.InsideTemperatureModule.Endpoints
 {
     public static class InsideMeasurementEndpoints
     {
