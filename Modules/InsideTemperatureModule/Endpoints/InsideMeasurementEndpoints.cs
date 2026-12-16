@@ -1,7 +1,5 @@
-﻿
-using MeasurementServices.Api.Modules.InsideTemperatureModule.Models;
-using static MeasurementServices.Api.Modules.InsideTemperatureModule.Services.InsideTemperatureServices;
-
+﻿using MeasurementServices.Api.Modules.InsideTemperatureModule.Models;
+using MeasurementServices.Api.Modules.InsideTemperatureModule.Services;
 
 namespace MeasurementServices.Api.Modules.InsideTemperatureModule.Endpoints
 {
@@ -12,8 +10,7 @@ namespace MeasurementServices.Api.Modules.InsideTemperatureModule.Endpoints
             var group = app.MapGroup("/api/measurements/inside/temperature");
 
             // POST - Ta emot inomhustemperatur
-            group.MapPost("/", (InsideTemperatureMeasurement measurement,
-                InsideTemperatureService service) =>
+            group.MapPost("/", (InsideTemperatureMeasurement measurement, InsideTemperatureService service) =>
             {
                 service.AddMeasurement(measurement);
                 return Results.Ok(measurement);

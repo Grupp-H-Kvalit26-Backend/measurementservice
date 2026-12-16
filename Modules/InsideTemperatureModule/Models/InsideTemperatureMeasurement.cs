@@ -26,6 +26,6 @@ namespace MeasurementServices.Api.Modules.InsideTemperatureModule.Models
 
 
 
-        }    
+    }    
 
 }
